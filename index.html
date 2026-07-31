@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBSE Class 12 Boards 2026-27 Study Roadmap (Aug 2026 - Feb 2027)</title>
+  <meta name="description" content="Realistic NCERT Study Roadmap for CBSE Class 12 Board Exam 2026-27 (Physics, Chemistry, Mathematics): Pure Study Aug 1 to Jan 15, Post-Jan 15 Revision & Mocks.">
+  
+  <!-- Google Fonts for Modern Academic Dashboard Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Hero Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-badge">
+        <span class="badge-dot"></span> CBSE CLASS 12 BOARDS 2026-27
+      </div>
+      <h1 class="app-title">PCM Master Study Roadmap</h1>
+      <p class="app-subtitle">August 1, 2026 – January 15, 2027 (Pure NCERT Study) | Post-Jan 15 Revision & Board Mocks</p>
+      
+      <!-- Key Statistics Dashboard Widgets -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon math-icon">📐</div>
+          <div class="stat-info">
+            <span class="stat-value">13</span>
+            <span class="stat-label">Math Chapters</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon phy-icon">⚡</div>
+          <div class="stat-info">
+            <span class="stat-value">14</span>
+            <span class="stat-label">Physics Chapters</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon chem-icon">🧪</div>
+          <div class="stat-info">
+            <span class="stat-value">10</span>
+            <span class="stat-label">Chemistry Chapters</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon time-icon">🗓️</div>
+          <div class="stat-info">
+            <span class="stat-value">Aug 1 - Jan 15</span>
+            <span class="stat-label">Pure Study Phase</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Main 4-Tab Navigation Bar -->
+  <nav class="main-nav-bar" id="mainNav">
+    <div class="nav-container">
+      <button class="nav-tab active" data-target="dashboard-section" id="tab-dashboard">
+        <span class="tab-icon">🏠</span>
+        <span class="tab-text">Home / Weekly Plan</span>
+      </button>
+      <button class="nav-tab" data-target="math-section" id="tab-math">
+        <span class="tab-icon">📐</span>
+        <span class="tab-text">Mathematics</span>
+        <span class="tab-badge">13 Ch</span>
+      </button>
+      <button class="nav-tab" data-target="physics-section" id="tab-physics">
+        <span class="tab-icon">⚡</span>
+        <span class="tab-text">Physics</span>
+        <span class="tab-badge">14 Ch</span>
+      </button>
+      <button class="nav-tab" data-target="chemistry-section" id="tab-chem">
+        <span class="tab-icon">🧪</span>
+        <span class="tab-text">Chemistry</span>
+        <span class="tab-badge">10 Ch</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Application Body Container -->
+  <main class="app-main-content">
+
+    <!-- Phase Overview Summary Banner -->
+    <section class="phases-overview-card">
+      <div class="phase-box phase-1-box">
+        <span class="phase-pill">PHASE 1 (PURE STUDY)</span>
+        <h4>NCERT Syllabus Coverage</h4>
+        <p class="phase-dates">Aug 01, 2026 (Sat) – Jan 15, 2027 (Fri)</p>
+        <p class="phase-desc">100% dedicated to thorough NCERT Class 12 study, understanding & regular weekly revision.</p>
+      </div>
+      <div class="phase-box phase-2-box">
+        <span class="phase-pill">PHASE 2 (POST-JAN 15)</span>
+        <h4>Intensive Revision & PYQs</h4>
+        <p class="phase-dates">Jan 16, 2027 – Jan 31, 2027</p>
+        <p class="phase-desc">Post-Jan 15 first comprehensive revision, past 10-year board questions & weak topic drills.</p>
+      </div>
+      <div class="phase-box phase-3-box">
+        <span class="phase-pill">PHASE 3 (POST-JAN 15)</span>
+        <h4>Final Board Mocks & Prep</h4>
+        <p class="phase-dates">Feb 01, 2027 – Feb 15, 2027</p>
+        <p class="phase-desc">Post-Jan 15 timed sample papers, mandatory physics derivations & organic reaction charts.</p>
+      </div>
+    </section>
+    
+    <!-- Controls & Global Search Bar -->
+    <section class="controls-card">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search chapters, topics, or formulas..." aria-label="Search roadmap">
+      </div>
+      
+      <div class="controls-actions">
+        <!-- Week Selector Dropdown -->
+        <div class="control-group">
+          <label for="weekSelect">Week:</label>
+          <select id="weekSelect" class="custom-select">
+            <option value="all">All Weeks (Aug - Feb)</option>
+            <!-- Dynamically populated via script -->
+          </select>
+        </div>
+
+        <!-- Priority Filter Selector -->
+        <div class="control-group">
+          <label for="prioritySelect">Priority:</label>
+          <select id="prioritySelect" class="custom-select">
+            <option value="all">All Priorities</option>
+            <option value="Important">🔴 Important Only</option>
+            <option value="Moderate">🟡 Moderate Only</option>
+            <option value="Easy">🟢 Easy Only</option>
+          </select>
+        </div>
+
+        <!-- Subject Filter Buttons -->
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-subject="all">All</button>
+          <button class="filter-btn math-btn" data-subject="Mathematics">Math</button>
+          <button class="filter-btn phy-btn" data-subject="Physics">Physics</button>
+          <button class="filter-btn chem-btn" data-subject="Chemistry">Chem</button>
+        </div>
+
+        <!-- Accordion Toggle Button -->
+        <button id="toggleAccordionsBtn" class="action-btn">
+          <span class="btn-icon">↕️</span> Expand All
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 1: HOME / DASHBOARD / WEEKLY PLAN -->
+    <section id="dashboard-section" class="tab-page active-page">
+      <div class="section-banner">
+        <div class="banner-title-box">
+          <h2>Weekly Roadmap Schedule (Aug 2026 - Feb 2027)</h2>
+          <p>Rotation: Mon-Tue Math | Wed-Thu Physics | Fri-Sat Chem | Sun Revision + PYQs</p>
+        </div>
+        <div class="quick-jump-bar">
+          <span>Filter Phase:</span>
+          <button class="phase-jump-btn" data-phase="all">All</button>
+          <button class="phase-jump-btn" data-phase="1">Phase 1 (Aug 1-Jan 15)</button>
+          <button class="phase-jump-btn" data-phase="2">Phase 2 (Post-Jan 15 PYQs)</button>
+          <button class="phase-jump-btn" data-phase="3">Phase 3 (Post-Jan 15 Mocks)</button>
+        </div>
+      </div>
+
+      <!-- Weekly Cards Container -->
+      <div id="weeklyPlanContainer" class="weekly-cards-grid">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: MATHEMATICS CHAPTER-WISE ROADMAP -->
+    <section id="math-section" class="tab-page">
+      <div class="subject-header math-theme">
+        <div class="subject-header-icon">📐</div>
+        <div>
+          <h2>Mathematics NCERT Roadmap (Aug 1 - Jan 15 Pure Study)</h2>
+          <p>13 Chapters | Priority Classified | Study Notepad & Multi-Links per Concept</p>
+        </div>
+      </div>
+      <div id="mathChaptersContainer" class="chapter-roadmap-grid">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- SECTION 3: PHYSICS CHAPTER-WISE ROADMAP -->
+    <section id="physics-section" class="tab-page">
+      <div class="subject-header physics-theme">
+        <div class="subject-header-icon">⚡</div>
+        <div>
+          <h2>Physics NCERT Roadmap (Aug 1 - Jan 15 Pure Study)</h2>
+          <p>14 Chapters | Priority Classified | Study Notepad & Multi-Links per Concept</p>
+        </div>
+      </div>
+      <div id="physicsChaptersContainer" class="chapter-roadmap-grid">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: CHEMISTRY CHAPTER-WISE ROADMAP -->
+    <section id="chemistry-section" class="tab-page">
+      <div class="subject-header chemistry-theme">
+        <div class="subject-header-icon">🧪</div>
+        <div>
+          <h2>Chemistry NCERT Roadmap (Aug 1 - Jan 15 Pure Study)</h2>
+          <p>10 Chapters | Priority Classified | Study Notepad & Multi-Links per Concept</p>
+        </div>
+      </div>
+      <div id="chemistryChaptersContainer" class="chapter-roadmap-grid">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Digital Study Notepad & Multi-Links Modal Popup -->
+  <div id="notepadModal" class="modal-overlay">
+    <div class="modal-card notepad-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">📝</span>
+          <div>
+            <h3 id="modalItemTitle" class="modal-title">Chapter Study Notepad</h3>
+            <span id="modalItemSub" class="modal-sub">Multi-Links & Custom Notes Hub</span>
+          </div>
+        </div>
+        <button id="closeModalBtn" class="modal-close-btn" aria-label="Close notepad">✕</button>
+      </div>
+
+      <div class="modal-body notepad-modal-body">
+        <!-- Category 1: Multiple Video Lectures -->
+        <div class="notepad-section">
+          <h4 class="notepad-sec-title">▶️ Video Lectures (Multiple Concepts)</h4>
+          <div id="modalVideoLinks" class="link-list-box"></div>
+        </div>
+
+        <!-- Category 2: Multiple Notes & PDFs -->
+        <div class="notepad-section">
+          <h4 class="notepad-sec-title">📝 Notes & Formula Sheets</h4>
+          <div id="modalNotesLinks" class="link-list-box"></div>
+        </div>
+
+        <!-- Category 3: Multiple Practice Sets -->
+        <div class="notepad-section">
+          <h4 class="notepad-sec-title">🎯 Practice Sets & PYQs</h4>
+          <div id="modalPracticeLinks" class="link-list-box"></div>
+        </div>
+
+        <!-- Category 4: Flexible Notepad Textarea (Saves in LocalStorage) -->
+        <div class="notepad-section">
+          <div class="notepad-editor-header">
+            <h4 class="notepad-sec-title">📓 Personal Digital Study Notepad</h4>
+            <span class="auto-save-tag">💾 Auto-saved to browser</span>
+          </div>
+          <textarea id="notepadTextarea" class="notepad-textarea" placeholder="Paste your YouTube video URLs, drive notes links, formulas, or study reminders here..."></textarea>
+          <div class="notepad-actions">
+            <button id="saveNotepadBtn" class="save-btn">💾 Save Custom Notes</button>
+            <span id="saveStatusMsg" class="save-status">Saved!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p><strong>CBSE Class 12 PCM Study Planner 2026-27</strong> • Created for Class 12 Board Exam Preparation</p>
+      <p class="footer-subtext">Static web application hosted on GitHub Pages. Pure Study: Aug 1 to Jan 15. Post-Jan 15: Revision & Board Mocks.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="roadmap-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
