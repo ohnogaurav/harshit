@@ -238,40 +238,56 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Load links from ROADMAP_DATA (Backend Dataset) strictly isolated by subject/item
   function loadBackendLinksForItem(itemId, subjectName, title) {
-    let rawLinks = [];
+    if (!ROADMAP_DATA || !ROADMAP_DATA.chapters) return [];
 
-    // Check chapters in dataset
-    if (ROADMAP_DATA && ROADMAP_DATA.chapters && ROADMAP_DATA.chapters[subjectName]) {
-      const foundCh = ROADMAP_DATA.chapters[subjectName].find(ch => ch.id === itemId || ch.name === title);
-      if (foundCh) {
-        if (Array.isArray(foundCh.links)) return foundCh.links;
-        if (foundCh.notepad) rawLinks = extractLinksFromNotepadObj(foundCh.notepad);
+    // 1. Match Chapter by ID or Title (search requested subject first, then all subjects)
+    const subjectsToSearch = [subjectName, "Mathematics", "Physics", "Chemistry"];
+    for (const subj of subjectsToSearch) {
+      if (subj && ROADMAP_DATA.chapters[subj]) {
+        const foundCh = ROADMAP_DATA.chapters[subj].find(ch => 
+          ch.id === itemId || 
+          ch.name === title || 
+          title.includes(ch.name) || 
+          ch.name.includes(title)
+        );
+        if (foundCh) {
+          if (Array.isArray(foundCh.links) && foundCh.links.length > 0) return foundCh.links;
+          if (foundCh.notepad) {
+            const extracted = extractLinksFromNotepadObj(foundCh.notepad);
+            if (extracted.length > 0) return extracted;
+          }
+        }
       }
     }
 
-    // Check weeks in dataset
-    if (ROADMAP_DATA && ROADMAP_DATA.weeks) {
+    // 2. Check weeks in dataset
+    if (ROADMAP_DATA.weeks) {
       const foundW = ROADMAP_DATA.weeks.find(w => `week-${w.weekNumber}` === itemId || w.title === title);
       if (foundW) {
-        if (Array.isArray(foundW.links)) return foundW.links;
-        if (foundW.notepad) rawLinks = extractLinksFromNotepadObj(foundW.notepad);
+        if (Array.isArray(foundW.links) && foundW.links.length > 0) return foundW.links;
+        if (foundW.notepad) {
+          const extracted = extractLinksFromNotepadObj(foundW.notepad);
+          if (extracted.length > 0) return extracted;
+        }
       }
     }
 
-    return rawLinks;
+    return [];
   }
 
-  // Helper to extract non-empty links array from object
+  // Helper to extract valid non-empty links array from object
   function extractLinksFromNotepadObj(notepadObj) {
     if (!notepadObj) return [];
-    if (Array.isArray(notepadObj.links)) return notepadObj.links;
+    if (Array.isArray(notepadObj.links)) {
+      return notepadObj.links.filter(item => item && item.url && item.url.trim() !== "");
+    }
 
     const list = [];
     ["videos", "notes", "practice"].forEach(cat => {
       if (Array.isArray(notepadObj[cat])) {
         notepadObj[cat].forEach(item => {
-          if (item && item.label) {
-            list.push({ label: item.label, url: item.url || "" });
+          if (item && item.url && item.url.trim() !== "") {
+            list.push({ label: item.label, url: item.url.trim() });
           }
         });
       }

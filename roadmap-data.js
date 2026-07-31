@@ -67,6 +67,12 @@ const ROADMAP_DATA = {
           "Types of Functions (One-one, Onto, Bijective)",
           "Composition of Functions & Invertible Functions (NCERT Core Problems)"
         ],
+        links: [
+          { label: "Video Lecture: Relations & Functions Full Concept", url: "https://www.youtube.com/watch?v=a8YasMSWFvc" },
+          { label: "Handwritten Notes PDF: Class 12 Relations & Functions", url: "https://drive.google.com/file/d/1bO_7fssdD8ftCWtPDiecR6-dn9FTWnrf/view" },
+          { label: "Practice Questions: LearnCBSE Class 12 Chapter 1", url: "https://www.learncbse.in/class-12-maths-important-questions-chapter-1/" },
+          { label: "Practice MCQs: Sanfoundry Types of Relations", url: "https://www.sanfoundry.com/mathematics-questions-answers-types-relations/" }
+        ],
         notepad: {
           videos: [
             { label: "Relations & Functions - Full Chapter One Shot", url: "" },
@@ -469,6 +475,12 @@ const ROADMAP_DATA = {
           "Coulomb's Law in Vector Form & Superposition Principle",
           "Electric Dipole (Axial & Equatorial Field Derivations)",
           "Gauss's Law & Applications (Wire, Sheet, Shell)"
+        ],
+        links: [
+          { label: "Video Lecture: Electric Charges & Fields", url: "https://youtu.be/i_yT6CpUOTk?si=B4GcJC9A3_3g4GVm" },
+          { label: "NCERT Handwritten Notes PDF: Collegedunia Ch 1", url: "https://collegedunia.com/articles/e-1731-ncert-handwritten-notes-class-12-physics-chapter-1-electric-charges-and-fields" },
+          { label: "Practice MCQs: Sanfoundry Electric Charges Questions", url: "https://www.sanfoundry.com/physics-questions-answers-electric-charges/" },
+          { label: "Practice MCQs: Sanfoundry Conductors & Insulators", url: "https://www.sanfoundry.com/physics-questions-answers-conductors-insulators/" }
         ],
         notepad: {
           videos: [
@@ -891,6 +903,13 @@ const ROADMAP_DATA = {
           "Expressing Concentration (Molarity, Molality, Mole Fraction)",
           "Henry's Law & Raoult's Law (Ideal & Non-ideal Solutions)",
           "Colligative Properties & vant Hoff Factor"
+        ],
+        links: [
+          { label: "Video Lecture: Solutions Full Chapter Video", url: "https://www.youtube.com/watch?v=rAchBEU49SQ" },
+          { label: "Handwritten Notes PDF: Class 12 Solutions Drive Notes", url: "https://drive.google.com/file/d/1CLMz3aX1a84cQVowBfh7oSjo0y0lb28X/view?usp=drivesdk" },
+          { label: "Revision Video: Solutions One Shot Quick Revision", url: "https://youtu.be/wONsfq3rw1w?si=pDr_3f-0YBdzQhWL" },
+          { label: "Practice MCQs: Sanfoundry Types of Solutions", url: "https://www.sanfoundry.com/chemistry-questions-answers-types-solutions/" },
+          { label: "Practice MCQs: Sanfoundry School Chemistry Questions", url: "https://www.sanfoundry.com/chemistry-multiple-choice-questions-schools/" }
         ],
         notepad: {
           videos: [
