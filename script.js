@@ -1,6 +1,6 @@
 /**
  * CBSE Class 12 Boards 2026-27 Study Roadmap - Application Controller
- * Handles Navigation Tabs, Priority Filters, Phase Jumpers, Search & Digital Study Notepad Modal
+ * Handles Navigation Tabs, Priority Filters, Phase Jumpers, Search & Subject-Isolated Study Links Modal
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -20,14 +20,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const physicsContainer = document.getElementById("physicsChaptersContainer");
   const chemContainer = document.getElementById("chemistryChaptersContainer");
 
-  // Notepad Modal References
+  // Dynamic Links & Notes Modal References
   const notepadModal = document.getElementById("notepadModal");
   const closeModalBtn = document.getElementById("closeModalBtn");
   const modalItemTitle = document.getElementById("modalItemTitle");
   const modalItemSub = document.getElementById("modalItemSub");
-  const modalVideoLinks = document.getElementById("modalVideoLinks");
-  const modalNotesLinks = document.getElementById("modalNotesLinks");
-  const modalPracticeLinks = document.getElementById("modalPracticeLinks");
+  const dynamicLinksContainer = document.getElementById("dynamicLinksContainer");
+  const linkCountTag = document.getElementById("linkCountTag");
   const notepadTextarea = document.getElementById("notepadTextarea");
   const saveNotepadBtn = document.getElementById("saveNotepadBtn");
   const saveStatusMsg = document.getElementById("saveStatusMsg");
@@ -40,7 +39,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentPhaseFilter = "all";
   let currentSearchQuery = "";
   let areAllAccordionsExpanded = false;
+  
   let activeNotepadItemId = "";
+  let activeItemLinks = [];
 
   // Initialize Application
   initApp();
@@ -125,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // 8. Notepad Modal Event Listeners
+    // 8. Modal Event Listeners
     if (closeModalBtn) {
       closeModalBtn.addEventListener("click", hideNotepadModal);
     }
@@ -140,8 +141,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    // Save Notes Listener
     if (saveNotepadBtn) {
-      saveNotepadBtn.addEventListener("click", saveCustomNotepad);
+      saveNotepadBtn.addEventListener("click", () => saveCustomNotepad(true));
     }
 
     if (notepadTextarea) {
@@ -150,14 +152,14 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Delegated listener for "View Links / Notepad" buttons
+    // Delegated listener for "View Links" buttons
     document.addEventListener("click", (e) => {
       const linksBtn = e.target.closest(".view-links-btn");
       if (linksBtn) {
         e.stopPropagation();
         const itemId = linksBtn.getAttribute("data-item-id") || "";
-        const title = linksBtn.getAttribute("data-title") || "Chapter Study Notepad";
-        const sub = linksBtn.getAttribute("data-sub") || "Multi-Links & Custom Notes";
+        const title = linksBtn.getAttribute("data-title") || "Study Links & Notes";
+        const sub = linksBtn.getAttribute("data-sub") || "View & Save Links";
         const subject = linksBtn.getAttribute("data-subject") || "Mathematics";
 
         openNotepadModal(itemId, title, sub, subject);
@@ -165,7 +167,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Open Digital Notepad Modal
+  // Open Subject-Isolated Links & Notes Modal
   function openNotepadModal(itemId, title, sub, subjectName) {
     if (!notepadModal) return;
 
@@ -173,21 +175,18 @@ document.addEventListener("DOMContentLoaded", () => {
     modalItemTitle.textContent = title;
     modalItemSub.textContent = sub;
 
-    // Retrieve Notepad Data from ROADMAP_DATA or build fallback
-    let notepadData = getNotepadData(itemId, subjectName, title);
+    // 1. Load Links configured in Backend/Dataset for this specific item ID & subject
+    activeItemLinks = loadBackendLinksForItem(itemId, subjectName, title);
+    renderDynamicLinksList();
 
-    // Render Video Links
-    modalVideoLinks.innerHTML = renderMultiLinkList(notepadData.videos, "YouTube Video");
-    
-    // Render Notes Links
-    modalNotesLinks.innerHTML = renderMultiLinkList(notepadData.notes, "Notes PDF");
-    
-    // Render Practice Links
-    modalPracticeLinks.innerHTML = renderMultiLinkList(notepadData.practice, "Practice Set");
-
-    // Load LocalStorage Custom Notes if present
+    // 2. Load Custom Notes text saved strictly for this subject/item ID from LocalStorage
     const savedNotes = localStorage.getItem(`cbse_notepad_${itemId}`);
-    notepadTextarea.value = savedNotes !== null ? savedNotes : (notepadData.customNotes || "");
+    if (savedNotes !== null) {
+      notepadTextarea.value = savedNotes;
+    } else {
+      const initialData = getInitialNotepadData(itemId, subjectName, title);
+      notepadTextarea.value = initialData.customNotes || "";
+    }
 
     notepadModal.classList.add("active");
   }
@@ -196,10 +195,111 @@ document.addEventListener("DOMContentLoaded", () => {
     if (notepadModal) notepadModal.classList.remove("active");
   }
 
-  // Save Custom Notepad Content to LocalStorage
+  // Render Dynamic Links List (Backend Links)
+  function renderDynamicLinksList() {
+    if (!dynamicLinksContainer) return;
+
+    if (linkCountTag) {
+      linkCountTag.textContent = activeItemLinks.length;
+    }
+
+    if (!activeItemLinks || activeItemLinks.length === 0) {
+      dynamicLinksContainer.innerHTML = `
+        <div class="empty-links-state">
+          <span class="empty-icon">🔗</span>
+          <p>No study links attached to this topic yet.</p>
+          <span class="empty-sub">Links added in backend dataset will appear here.</span>
+        </div>
+      `;
+      return;
+    }
+
+    dynamicLinksContainer.innerHTML = activeItemLinks.map((item) => {
+      const hasUrl = item.url && item.url.trim() !== "";
+      return `
+        <div class="dynamic-link-card">
+          <div class="link-card-info">
+            <span class="link-card-icon">🔗</span>
+            <div class="link-text-wrap">
+              <span class="link-card-label">${escapeHtml(item.label || 'Study Link')}</span>
+              ${hasUrl ? `<span class="link-card-url">${escapeHtml(item.url)}</span>` : ''}
+            </div>
+          </div>
+          <div class="link-card-actions">
+            ${hasUrl 
+              ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link ↗</a>` 
+              : `<span class="empty-link-pill">Link Pending</span>`
+            }
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Load links from ROADMAP_DATA (Backend Dataset) strictly isolated by subject/item
+  function loadBackendLinksForItem(itemId, subjectName, title) {
+    let rawLinks = [];
+
+    // Check chapters in dataset
+    if (ROADMAP_DATA && ROADMAP_DATA.chapters && ROADMAP_DATA.chapters[subjectName]) {
+      const foundCh = ROADMAP_DATA.chapters[subjectName].find(ch => ch.id === itemId || ch.name === title);
+      if (foundCh) {
+        if (Array.isArray(foundCh.links)) return foundCh.links;
+        if (foundCh.notepad) rawLinks = extractLinksFromNotepadObj(foundCh.notepad);
+      }
+    }
+
+    // Check weeks in dataset
+    if (ROADMAP_DATA && ROADMAP_DATA.weeks) {
+      const foundW = ROADMAP_DATA.weeks.find(w => `week-${w.weekNumber}` === itemId || w.title === title);
+      if (foundW) {
+        if (Array.isArray(foundW.links)) return foundW.links;
+        if (foundW.notepad) rawLinks = extractLinksFromNotepadObj(foundW.notepad);
+      }
+    }
+
+    return rawLinks;
+  }
+
+  // Helper to extract non-empty links array from object
+  function extractLinksFromNotepadObj(notepadObj) {
+    if (!notepadObj) return [];
+    if (Array.isArray(notepadObj.links)) return notepadObj.links;
+
+    const list = [];
+    ["videos", "notes", "practice"].forEach(cat => {
+      if (Array.isArray(notepadObj[cat])) {
+        notepadObj[cat].forEach(item => {
+          if (item && item.label) {
+            list.push({ label: item.label, url: item.url || "" });
+          }
+        });
+      }
+    });
+    return list;
+  }
+
+  // Retrieve initial notes text structure from ROADMAP_DATA
+  function getInitialNotepadData(itemId, subjectName, title) {
+    if (ROADMAP_DATA && ROADMAP_DATA.chapters && ROADMAP_DATA.chapters[subjectName]) {
+      const foundCh = ROADMAP_DATA.chapters[subjectName].find(ch => ch.id === itemId || ch.name === title);
+      if (foundCh && foundCh.notepad) return foundCh.notepad;
+    }
+
+    if (ROADMAP_DATA && ROADMAP_DATA.weeks) {
+      const foundW = ROADMAP_DATA.weeks.find(w => `week-${w.weekNumber}` === itemId || w.title === title);
+      if (foundW && foundW.notepad) return foundW.notepad;
+    }
+
+    return ROADMAP_DATA.createNotepad ? ROADMAP_DATA.createNotepad(title) : {
+      customNotes: `📌 [NOTES - ${title.toUpperCase()}]\nWrite your formulas, key concepts, or reminders here...`
+    };
+  }
+
+  // Save Custom Notepad Content to LocalStorage strictly isolated by activeNotepadItemId
   function saveCustomNotepad(showStatusText = true) {
     if (!activeNotepadItemId) return;
-    const content = notepadTextarea.value;
+    const content = notepadTextarea ? notepadTextarea.value : "";
     localStorage.setItem(`cbse_notepad_${activeNotepadItemId}`, content);
 
     if (showStatusText && saveStatusMsg) {
@@ -208,58 +308,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Retrieve or create Notepad data structure
-  function getNotepadData(itemId, subjectName, title) {
-    // Search in chapters
-    if (ROADMAP_DATA && ROADMAP_DATA.chapters && ROADMAP_DATA.chapters[subjectName]) {
-      const foundCh = ROADMAP_DATA.chapters[subjectName].find(ch => ch.id === itemId || ch.name === title);
-      if (foundCh && foundCh.notepad) return foundCh.notepad;
-    }
-
-    // Search in weeks
-    if (ROADMAP_DATA && ROADMAP_DATA.weeks) {
-      const foundW = ROADMAP_DATA.weeks.find(w => `week-${w.weekNumber}` === itemId || w.title === title);
-      if (foundW && foundW.notepad) return foundW.notepad;
-    }
-
-    // Fallback template
-    return ROADMAP_DATA.createNotepad ? ROADMAP_DATA.createNotepad(title) : {
-      videos: [{ label: `${title} - Video Lecture`, url: "" }],
-      notes: [{ label: `${title} - Notes PDF`, url: "" }],
-      practice: [{ label: `${title} - Practice Questions`, url: "" }],
-      customNotes: `📌 [NOTEPAD - ${title.toUpperCase()}]\nAdd your custom notes, formulas, or links here...`
-    };
-  }
-
-  // Render list of multiple links or empty placeholders
-  function renderMultiLinkList(linkArray, defaultCategoryLabel) {
-    if (!linkArray || linkArray.length === 0) {
-      return `<div class="link-list-item">
-        <span class="resource-label">🔗 ${defaultCategoryLabel}</span>
-        <span class="resource-placeholder">[EMPTY PLACEHOLDER]</span>
-      </div>`;
-    }
-
-    return linkArray.map(item => {
-      const url = item.url ? item.url.trim() : "";
-      const label = item.label || defaultCategoryLabel;
-
-      if (url !== "") {
-        return `
-          <div class="link-list-item">
-            <span class="resource-label">🔗 ${label}</span>
-            <a href="${url}" target="_blank" class="resource-link-active">Open Link ↗</a>
-          </div>
-        `;
-      } else {
-        return `
-          <div class="link-list-item">
-            <span class="resource-label">🔗 ${label}</span>
-            <span class="resource-placeholder">[EMPTY PLACEHOLDER]</span>
-          </div>
-        `;
-      }
-    }).join('');
+  // Helper function to prevent XSS in rendered HTML
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   // Tab Switcher
@@ -344,7 +399,7 @@ document.addEventListener("DOMContentLoaded", () => {
               data-item-id="week-${week.weekNumber}"
               data-title="${week.title} (${week.dateRange})" 
               data-sub="${week.phaseName}">
-              📝 Study Notepad & Links
+              🔗 View Links
             </button>
             <span class="accordion-icon">▼</span>
           </div>
@@ -352,28 +407,33 @@ document.addEventListener("DOMContentLoaded", () => {
         
         <div class="week-card-body">
           <div class="daily-schedule-list">
-            ${matchingDailyPlans.map(day => `
-              <div class="daily-card subject-${day.subject.toLowerCase().replace(/\s+/g, '-')}">
-                <div>
-                  <div class="day-header">
-                    <span class="day-tag">${day.days}</span>
-                    <span class="subject-badge">${day.subject}</span>
+            ${matchingDailyPlans.map(day => {
+              const subjSlug = day.subject.toLowerCase().replace(/\s+/g, '-');
+              const dailyItemId = `week-${week.weekNumber}-${subjSlug}`;
+
+              return `
+                <div class="daily-card subject-${subjSlug}">
+                  <div>
+                    <div class="day-header">
+                      <span class="day-tag">${day.days}</span>
+                      <span class="subject-badge">${day.subject}</span>
+                    </div>
+                    <h4 class="chapter-name">${day.chapter}</h4>
+                    <p class="topics-covered">${day.topicsToCover}</p>
                   </div>
-                  <h4 class="chapter-name">${day.chapter}</h4>
-                  <p class="topics-covered">${day.topicsToCover}</p>
+                  <div class="day-footer">
+                    <span class="hours-tag">⏱️ Target: ${day.estimatedHours} Hours</span>
+                    <button class="view-links-btn" style="font-size: 0.75rem; padding: 0.25rem 0.6rem;"
+                      data-item-id="${dailyItemId}"
+                      data-title="${day.chapter} (${day.subject})" 
+                      data-sub="${day.days} • ${day.subject}"
+                      data-subject="${day.subject}">
+                      🔗 View Links
+                    </button>
+                  </div>
                 </div>
-                <div class="day-footer">
-                  <span class="hours-tag">⏱️ Target: ${day.estimatedHours} Hours</span>
-                  <button class="view-links-btn" style="font-size: 0.75rem; padding: 0.25rem 0.55rem;"
-                    data-item-id="week-${week.weekNumber}"
-                    data-title="${day.chapter} (${day.subject})" 
-                    data-sub="Study Notepad & Links"
-                    data-subject="${day.subject}">
-                    📝 View Notepad
-                  </button>
-                </div>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         </div>
       `;
@@ -454,24 +514,14 @@ document.addEventListener("DOMContentLoaded", () => {
               data-title="${ch.name} (${subjectName})" 
               data-sub="${ch.startDate} – ${ch.endDate}"
               data-subject="${subjectName}">
-              📝 Study Notepad & Links
+              🔗 View Links
             </button>
             <span class="accordion-icon">▼</span>
           </div>
         </div>
 
         <div class="chapter-card-body">
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
-            <h4 class="chapter-topics-title" style="margin-bottom:0;">Topics & NCERT Core Requirements</h4>
-            <button class="view-links-btn" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;"
-              data-item-id="${ch.id}"
-              data-title="${ch.name} (${subjectName})" 
-              data-sub="${ch.prioritySymbol} ${ch.priority} Priority • ${ch.numberOfDays} Days"
-              data-subject="${subjectName}">
-              📝 Open Chapter Notepad
-            </button>
-          </div>
-          
+          <h4 class="chapter-topics-title">Topics & NCERT Core Requirements</h4>
           <ul class="topics-list">
             ${ch.topics.map(topic => `<li>${topic}</li>`).join('')}
           </ul>

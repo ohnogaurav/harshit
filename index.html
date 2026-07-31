@@ -218,50 +218,43 @@
 
   </main>
 
-  <!-- Digital Study Notepad & Multi-Links Modal Popup -->
+  <!-- Subject-Isolated Study Links & Notes Modal Popup -->
   <div id="notepadModal" class="modal-overlay">
     <div class="modal-card notepad-card">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <span class="modal-icon">📝</span>
+          <span class="modal-icon">🔗</span>
           <div>
-            <h3 id="modalItemTitle" class="modal-title">Chapter Study Notepad</h3>
-            <span id="modalItemSub" class="modal-sub">Multi-Links & Custom Notes Hub</span>
+            <h3 id="modalItemTitle" class="modal-title">Study Links & Notes</h3>
+            <span id="modalItemSub" class="modal-sub">Subject-Isolated Resources & Notes</span>
           </div>
         </div>
-        <button id="closeModalBtn" class="modal-close-btn" aria-label="Close notepad">✕</button>
+        <button id="closeModalBtn" class="modal-close-btn" aria-label="Close modal">✕</button>
       </div>
 
       <div class="modal-body notepad-modal-body">
-        <!-- Category 1: Multiple Video Lectures -->
+        <!-- Dynamic Links Container (Loaded from Dataset for this Subject) -->
         <div class="notepad-section">
-          <h4 class="notepad-sec-title">▶️ Video Lectures (Multiple Concepts)</h4>
-          <div id="modalVideoLinks" class="link-list-box"></div>
+          <div class="notepad-sec-header">
+            <h4 class="notepad-sec-title">🔗 Subject Study Links (<span id="linkCountTag">0</span>)</h4>
+            <span class="sec-helper-text">Video lectures, PDF notes & practice sets for this topic</span>
+          </div>
+          <div id="dynamicLinksContainer" class="dynamic-links-list"></div>
         </div>
 
-        <!-- Category 2: Multiple Notes & PDFs -->
-        <div class="notepad-section">
-          <h4 class="notepad-sec-title">📝 Notes & Formula Sheets</h4>
-          <div id="modalNotesLinks" class="link-list-box"></div>
-        </div>
-
-        <!-- Category 3: Multiple Practice Sets -->
-        <div class="notepad-section">
-          <h4 class="notepad-sec-title">🎯 Practice Sets & PYQs</h4>
-          <div id="modalPracticeLinks" class="link-list-box"></div>
-        </div>
-
-        <!-- Category 4: Flexible Notepad Textarea (Saves in LocalStorage) -->
+        <!-- Custom Notes Textarea Section -->
         <div class="notepad-section">
           <div class="notepad-editor-header">
-            <h4 class="notepad-sec-title">📓 Personal Digital Study Notepad</h4>
-            <span class="auto-save-tag">💾 Auto-saved to browser</span>
+            <h4 class="notepad-sec-title">📝 Personal Study Notes</h4>
+            <span class="auto-save-tag">💾 Saved for this subject</span>
           </div>
-          <textarea id="notepadTextarea" class="notepad-textarea" placeholder="Paste your YouTube video URLs, drive notes links, formulas, or study reminders here..."></textarea>
-          <div class="notepad-actions">
-            <button id="saveNotepadBtn" class="save-btn">💾 Save Custom Notes</button>
-            <span id="saveStatusMsg" class="save-status">Saved!</span>
-          </div>
+          <textarea id="notepadTextarea" class="notepad-textarea" placeholder="Write any extra notes, formulas, reminders, or links for this topic..."></textarea>
+        </div>
+
+        <!-- Save Actions Footer -->
+        <div class="notepad-actions">
+          <button id="saveNotepadBtn" class="save-btn">💾 Save Notes</button>
+          <span id="saveStatusMsg" class="save-status">Saved!</span>
         </div>
       </div>
     </div>
